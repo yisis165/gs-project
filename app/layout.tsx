@@ -1,4 +1,3 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Black_Han_Sans, Nanum_Gothic_Coding, Noto_Sans_KR } from 'next/font/google'
 import './globals.css'
@@ -25,7 +24,8 @@ const nanumGothicCoding = Nanum_Gothic_Coding({
 export const metadata: Metadata = {
   title: '내가 왕이될 사이다',
   description: '얼굴로 신분 받고, 억울하면 역모 딱 한 번. 재미로만 보시오.',
-  generator: 'v0.app',
+  // 친구들끼리만 쓰므로 검색에 나오지 않게 한다
+  robots: { index: false, follow: false },
   icons: {
     icon: [
       { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
@@ -55,7 +55,6 @@ export default function RootLayout({
     >
       <body className="font-sans antialiased">
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )

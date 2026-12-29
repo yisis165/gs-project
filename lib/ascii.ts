@@ -1,3 +1,5 @@
+import type { Role } from './game/types'
+
 const clean = (art: string) => art.replace(/^\n/, '').replace(/\n$/, '')
 
 export type SeerFace = '-_-' | '>_<'
@@ -63,6 +65,18 @@ export const ASCII = {
  /__|_____|__\
 `),
   },
+  jeongseung: {
+    label: '정승',
+    art: clean(String.raw`
+      ___
+    _|   |_
+ <=|_______|=>
+    ( -.- )
+   /|[ # ]|\
+  / |  |  | \
+ /__|__|__|__\
+`),
+  },
   yangban: {
     label: '양반',
     art: clean(String.raw`
@@ -73,6 +87,30 @@ export const ASCII = {
    /|  V  |\
   / |  |  | \
  /__|__|__|__\
+`),
+  },
+  jungin: {
+    label: '중인',
+    art: clean(String.raw`
+     ___
+   _/___\_
+   ( o_o )   /
+  /|  V  |\_/
+ / |_____|
+   | ::: |
+   |_____|
+`),
+  },
+  sangmin: {
+    label: '상민',
+    art: clean(String.raw`
+    _____
+   (=====)  __
+   ( ^o^ )    |
+  /|     |\___|
+   |  +  |    |
+   |__|__|    |
+    d   b     |
 `),
   },
   nobi: {
@@ -105,6 +143,15 @@ export const ASCII = {
 } as const
 
 export type AsciiName = keyof typeof ASCII
+
+export const ROLE_ART: Record<Role, AsciiName> = {
+  왕: 'king',
+  정승: 'jeongseung',
+  양반: 'yangban',
+  중인: 'jungin',
+  상민: 'sangmin',
+  노비: 'nobi',
+}
 
 export function seerArt(face: SeerFace) {
   return SEER.replace('( -_- )', `( ${face} )`)

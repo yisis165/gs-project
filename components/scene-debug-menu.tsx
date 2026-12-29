@@ -1,15 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { cn } from '@/lib/utils'
+import { DEV_SCENES, type DevScene } from '@/lib/dev/scenes'
 
-type SceneDebugMenuProps = {
-  labels: string[]
-  current: number
-  onJump: (index: number) => void
-}
-
-export function SceneDebugMenu({ labels, current, onJump }: SceneDebugMenuProps) {
+/** 개발 중에만 보인다 */
+export function SceneDebugMenu({ onJump }: { onJump: (scene: DevScene) => void }) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -24,25 +19,18 @@ export function SceneDebugMenu({ labels, current, onJump }: SceneDebugMenuProps)
         장면 점검 {open ? '-' : '+'}
       </button>
       {open && (
-        <ol
-          id="scene-debug-list"
-          className="max-h-[70dvh] w-52 overflow-y-auto border-2 border-meok bg-hanji font-mono text-xs"
-        >
-          {labels.map((label, i) => (
-            <li key={label + i}>
+        <ol id="scene-debug-list" className="max-h-[70dvh] w-52 overflow-y-auto border-2 border-meok bg-hanji font-mono text-xs">
+          {DEV_SCENES.map((scene) => (
+            <li key={scene.label}>
               <button
                 type="button"
-                aria-current={i === current ? 'step' : undefined}
                 onClick={() => {
-                  onJump(i)
+                  onJump(scene)
                   setOpen(false)
                 }}
-                className={cn(
-                  'w-full border-b border-meok/20 px-2 py-1.5 text-left',
-                  i === current ? 'bg-meok text-hanji' : 'hover:bg-bujeok',
-                )}
+                className="w-full border-b border-meok/20 px-2 py-1.5 text-left hover:bg-bujeok"
               >
-                {i + 1}. {label}
+                {scene.label}
               </button>
             </li>
           ))}

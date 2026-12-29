@@ -1,7 +1,16 @@
-import type { StatusRow } from '@/lib/mock'
+import { newsOf } from '@/lib/copy/news'
+import { tableOrder } from '@/lib/game/engine'
+import type { Game } from '@/lib/game/types'
 import { cn } from '@/lib/utils'
 
-export function StatusTable({ rows, className }: { rows: StatusRow[]; className?: string }) {
+export function StatusTable({ game, className }: { game: Game; className?: string }) {
+  const order = tableOrder(game)
+  const rows = Array.from({ length: game.size }, (_, n) => {
+    const i = order[n]
+    if (i === undefined) return null
+    const p = game.people[i]
+    return { role: p.role !== '왕' && p.status === 'exiled' ? '귀양' : p.role, name: p.name, news: newsOf(game, i) }
+  })
   return (
     <table className={cn('w-full border-collapse border-2 border-meok bg-hanji text-left text-sm', className)}>
       <thead>
