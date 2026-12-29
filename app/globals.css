@@ -1,0 +1,155 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-hanji: #f4ead2;
+  --color-meok: #1a1510;
+  --color-seal: #b81710;
+  --color-bujeok: #ffd21f;
+  --color-cider: #9deaf0;
+  --color-goguma: #dcbcef;
+
+  --color-background: var(--color-hanji);
+  --color-foreground: var(--color-meok);
+  --color-primary: var(--color-bujeok);
+  --color-primary-foreground: var(--color-meok);
+  --color-destructive: var(--color-seal);
+  --color-border: var(--color-meok);
+  --color-ring: var(--color-seal);
+
+  --font-sans: var(--font-noto), 'Noto Sans KR', sans-serif;
+  --font-heading: var(--font-bhs), 'Black Han Sans', sans-serif;
+  --font-mono: var(--font-ngc), 'Nanum Gothic Coding', monospace;
+
+  --radius: 0rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans);
+  word-break: keep-all;
+}
+
+*:focus-visible {
+  outline: 3px solid var(--color-seal);
+  outline-offset: 2px;
+}
+
+.hanji {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(83deg, transparent 0 22px, rgb(26 21 16 / 0.018) 22px 23px, transparent 23px 51px);
+}
+
+/* card flip: back holds 0.3s, then turns over in 0.6s */
+.card-3d {
+  perspective: 1200px;
+}
+.flipper {
+  position: relative;
+  transform-style: preserve-3d;
+}
+.face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+.anim-flip {
+  animation: card-flip 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
+}
+@keyframes card-flip {
+  from { transform: rotateY(180deg); }
+  to { transform: rotateY(0deg); }
+}
+
+/* stamp: drops in 0.2s and stays tilted 6deg */
+.stamp {
+  transform: rotate(-6deg);
+  animation: stamp-drop 0.2s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes stamp-drop {
+  from { transform: scale(2.6) rotate(-16deg); opacity: 0; }
+  to { transform: scale(1) rotate(-6deg); opacity: 1; }
+}
+
+/* revolt clash: three hits inside 2.4s at 20%, 48%, 76% */
+.anim-clash-left {
+  animation: clash-left 2.4s ease-in-out both;
+}
+.anim-clash-right {
+  animation: clash-right 2.4s ease-in-out both;
+}
+@keyframes clash-left {
+  0% { transform: translateX(-170%) rotate(-12deg); }
+  20% { transform: translateX(14px) rotate(4deg); }
+  32% { transform: translateX(-30px) rotate(-5deg); }
+  48% { transform: translateX(14px) rotate(4deg); }
+  60% { transform: translateX(-30px) rotate(-5deg); }
+  76% { transform: translateX(14px) rotate(3deg); }
+  100% { transform: translateX(0) rotate(-2deg); }
+}
+@keyframes clash-right {
+  0% { transform: translateX(170%) rotate(12deg); }
+  20% { transform: translateX(-14px) rotate(-4deg); }
+  32% { transform: translateX(30px) rotate(5deg); }
+  48% { transform: translateX(-14px) rotate(-4deg); }
+  60% { transform: translateX(30px) rotate(5deg); }
+  76% { transform: translateX(-14px) rotate(-3deg); }
+  100% { transform: translateX(0) rotate(2deg); }
+}
+.anim-shake {
+  animation: shake 2.4s linear both;
+}
+@keyframes shake {
+  0%, 19%, 27%, 47%, 55%, 75%, 83%, 100% { transform: translate(0, 0); }
+  20%, 48%, 76% { transform: translate(-7px, 4px); }
+  22%, 50%, 78% { transform: translate(7px, -4px); }
+  24%, 52%, 80% { transform: translate(-4px, 2px); }
+}
+.anim-pop {
+  animation: pop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes pop {
+  from { transform: scale(0.2); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* exile boat drifts away slowly */
+.anim-drift {
+  animation: drift 9s ease-in 0.5s both;
+}
+@keyframes drift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(12%, 2px); }
+  50% { transform: translate(28%, -1px); }
+  75% { transform: translate(46%, 2px); }
+  100% { transform: translate(64%, 0); }
+}
+
+.anim-jitter {
+  animation: jitter 0.9s steps(1) infinite;
+}
+@keyframes jitter {
+  0% { transform: rotate(-1deg); }
+  33% { transform: rotate(1deg) translateX(1px); }
+  66% { transform: rotate(-0.5deg) translateX(-1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-flip,
+  .stamp,
+  .anim-clash-left,
+  .anim-clash-right,
+  .anim-shake,
+  .anim-pop,
+  .anim-drift,
+  .anim-jitter {
+    animation: none !important;
+  }
+}
