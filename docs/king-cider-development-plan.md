@@ -62,7 +62,7 @@ app/api/    Gemini에 요청을 전달하는 서버 함수 하나     (페이즈
 components/ 화면. 상태를 보여주고 누른 것을 알린다
 ```
 
-DB와 Firebase는 쓰지 않는다. 판은 링크에, Gemini 키는 환경변수에 둔다.
+게임에는 DB와 Firebase를 쓰지 않는다. DB(Neon)는 방명록(`/guestbook`)에만 쓴다. 판은 링크에, Gemini 키는 환경변수에 둔다.
 
 지킬 원칙은 네 가지다.
 

@@ -1,4 +1,5 @@
-import { START } from '@/lib/copy/screens'
+import Link from 'next/link'
+import { GUESTBOOK, START } from '@/lib/copy/screens'
 import { AsciiArt } from '../parts/ascii-art'
 import { BigButton } from '../parts/big-button'
 import { KakaoBanner } from '../parts/kakao-banner'
@@ -22,9 +23,17 @@ export function StartScreen({ onOpen, onExample }: { onOpen: () => void; onExamp
 
       <div className="start-actions mt-auto flex w-full flex-col items-center gap-3 pt-10">
         <BigButton onClick={onOpen}>판 열기</BigButton>
-        <SmallButton onClick={onExample} className="w-full">
-          예시 판 구경하기
-        </SmallButton>
+        <div className="grid w-full grid-cols-2 gap-3">
+          <SmallButton onClick={onExample} className="px-2">
+            예시 판 구경하기
+          </SmallButton>
+          <Link
+            href="/guestbook"
+            className="inline-flex min-h-11 items-center justify-center rounded-sm border border-meok/40 bg-paper px-2 py-2 text-sm font-bold transition-colors hover:bg-point-soft active:bg-point-soft"
+          >
+            {GUESTBOOK.link}
+          </Link>
+        </div>
         <p className="mt-2 text-sm leading-relaxed text-meok/70">
           {START.footer[0]}
           <br />

@@ -5,6 +5,26 @@ export const START = {
   footer: ['재미로만 보시오', '18세 이상만'],
 }
 
+export const GUESTBOOK = {
+  link: '방명록 남기기',
+  back: '처음으로',
+  intro: '이름은 묻지 않소. 누구나 볼 수 있으니 실명이나 연락처는 적지 마시오.',
+  placeholder: '한마디 남기고 가시오',
+  submit: '글 남기기',
+  sending: '적는 중',
+  done: '잘 적어 두었소',
+  listTitle: '다녀간 이들의 글',
+  none: '아직 아무도 안 다녀갔소. 첫 글을 남기시오.',
+  unread: '방명록이 안 펼쳐지오. 잠시 뒤 다시 오시오.',
+  errors: {
+    empty: '빈 종이는 받지 않소',
+    long: '200자까지만 적으시오',
+    wait: '방금 적었소. 30초 뒤에 다시 적으시오',
+    busy: '글이 몰렸소. 잠시 뒤 다시 적으시오',
+    failed: '적지 못했소. 잠시 뒤 다시 누르시오',
+  },
+}
+
 export const OPEN = {
   prompt: '이름을 대시오. 실명 말고 별명으로 대시오.',
   counts: [2, 3, 4, 5, 6],
