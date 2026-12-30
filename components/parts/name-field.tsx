@@ -34,7 +34,7 @@ export function NameField({ name, error, onChange, onEnter, autoFocus }: NameFie
       <label htmlFor={id} className="sr-only">
         이름
       </label>
-      <div className="flex items-center border-2 border-meok bg-hanji focus-within:outline-3 focus-within:outline-seal">
+      <div className="flex items-center rounded-sm border border-meok/40 bg-paper focus-within:outline-3 focus-within:outline-point">
         <input
           id={id}
           value={name}

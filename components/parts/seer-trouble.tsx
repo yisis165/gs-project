@@ -38,7 +38,7 @@ export function SeerTrouble({ wait, resumeUrl, note, onRetry, onBack }: SeerTrou
             {copied ? '복사했소' : '이어하기 링크 복사'}
           </BigButton>
         )}
-        {copied === false && <p className="break-all border-2 border-meok bg-hanji p-2 font-mono text-xs select-all">{resumeUrl}</p>}
+        {copied === false && <p className="break-all rounded-sm border border-meok/40 bg-paper p-2 font-mono text-xs select-all">{resumeUrl}</p>}
         <TextLink onClick={onBack}>돌아가기</TextLink>
       </div>
     )

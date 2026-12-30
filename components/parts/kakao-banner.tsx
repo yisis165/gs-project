@@ -11,7 +11,7 @@ export function KakaoBanner() {
   const show = useSyncExternalStore(never, inKakao, () => false)
   if (!show) return null
   return (
-    <aside className="mb-4 flex w-full items-center gap-3 border-2 border-meok bg-bujeok px-3 py-2 text-left">
+    <aside className="mb-4 flex w-full items-center gap-3 rounded-sm bg-point-soft px-3 py-2 text-left">
       <p className="flex-1 text-sm font-bold leading-snug">
         이 방에선 붓이 안 먹힐 수 있소.
         <br />

@@ -88,10 +88,10 @@ export function ReadingScreen({ wait, aura, resumeUrl, onRetry, onBack, onDone }
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={percent}
-          className="h-8 border-2 border-meok bg-hanji p-1"
+          className="h-4 overflow-hidden rounded-full bg-hanji-deep"
         >
           <div
-            className="h-full bg-seal transition-[width] duration-[900ms] ease-out motion-reduce:transition-none"
+            className="h-full rounded-full bg-point transition-[width] duration-[900ms] ease-out motion-reduce:transition-none"
             style={{ width: `${percent}%` }}
           />
         </div>
@@ -100,11 +100,11 @@ export function ReadingScreen({ wait, aura, resumeUrl, onRetry, onBack, onDone }
 
       <div className="min-h-44">
         {ready && (
-          <div className="border-2 border-meok bg-hanji">
-            <h2 className="bg-meok px-3 py-1.5 text-sm font-bold text-hanji">포착된 기운</h2>
+          <div className="overflow-hidden rounded-sm border border-meok/40 bg-paper">
+            <h2 className="bg-hanji-deep px-3 py-1.5 text-sm font-bold">포착된 기운</h2>
             <dl aria-live="polite">
               {aura.slice(0, shown).map((item, i) => (
-                <div key={i} className={`anim-pop flex gap-3 px-3 py-2 ${i > 0 ? 'border-t-2 border-meok/20' : ''}`}>
+                <div key={i} className={`anim-pop flex gap-3 px-3 py-2 ${i > 0 ? 'border-t border-meok/20' : ''}`}>
                   <dt className="w-16 shrink-0 font-bold">{item.part}</dt>
                   <dd>{item.value}</dd>
                 </div>

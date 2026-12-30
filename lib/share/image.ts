@@ -10,6 +10,9 @@ const HANJI = '#f4ead2'
 const MEOK = '#1a1510'
 const SEAL = '#b81710'
 const BUJEOK = '#ffd21f'
+const PAPER = '#fffaed'
+const POINT = '#5b3bd1'
+const POINT_SOFT = '#e4daf0'
 const W = 380
 const SCALE = 3
 
@@ -28,7 +31,7 @@ type Fonts = { head: string; body: string; mono: string }
 function fonts(): Fonts {
   const css = getComputedStyle(document.documentElement)
   const get = (name: string, fallback: string) => `${css.getPropertyValue(name).trim() || fallback}, sans-serif`
-  return { head: get('--font-bhs', 'Black Han Sans'), body: get('--font-noto', 'Noto Sans KR'), mono: get('--font-ngc', 'monospace') }
+  return { head: get('--font-bhs', 'Black Han Sans'), body: get('--font-body', 'Pretendard Variable'), mono: get('--font-ngc', 'monospace') }
 }
 
 /** 한글 글꼴은 글자 묶음마다 따로 받으므로, 쓸 글자를 넘겨 미리 받는다. 못 받아도 기본 글꼴로 그린다. */
@@ -146,6 +149,13 @@ class Painter {
     ctx.restore()
   }
 
+  /** 오른쪽 끝을 맞춘 '예시 문구' 표 */
+  exampleTag(right: number, cy: number) {
+    const w = this.width('예시 문구', this.body(12)) + 12
+    this.box(right - w, cy - 10, w, 20, POINT_SOFT, 0)
+    this.text('예시 문구', right - w / 2, cy + 1, this.body(12), POINT, 'center')
+  }
+
   /** 오른쪽 끝을 맞춘 작은 표. 왼쪽 끝의 x를 돌려준다. */
   tag(text: string, right: number, cy: number) {
     const w = this.width(text, this.head(12)) + 12
@@ -197,7 +207,7 @@ export async function identityImage(card: CardData, photoUrl: string | null): Pr
       y = top + 16
       p.text(TITLE, left, y + 10, p.head(16))
       const tag = p.tag('관상', left + inner, y + 10)
-      if (card.example) p.tag('예시 문구', tag - 6, y + 10)
+      if (card.example) p.exampleTag(tag - 6, y + 10)
       y += 28
       p.rule(left, y, inner)
       y += 14
@@ -230,19 +240,19 @@ export async function identityImage(card: CardData, photoUrl: string | null): Pr
         p.text(s.label, left, y + 9, p.body(14))
         p.text(`${s.value}/10`, left + inner, y + 9, p.body(14), MEOK, 'right')
         y += 22
-        p.box(left, y, inner, 16, HANJI)
+        p.box(left, y, inner, 16, null, 1)
         const cell = (inner - 8) / 10
         p.ctx.fillStyle = MEOK
         for (let i = 0; i < s.value; i++) p.ctx.fillRect(left + 4 + cell * i, y + 4, cell - 2, 8)
         y += 24
       }
       y += 8
-      p.box(left, y, inner, 46, card.charm ? HANJI : null, 2, MEOK, !card.charm)
+      p.box(left, y, inner, 46, card.charm ? BUJEOK : null, 2, card.charm ? SEAL : MEOK, !card.charm)
       if (card.charm) {
         p.ctx.fillStyle = SEAL
         p.ctx.fillRect(left + 8, y + 9, 44, 28)
-        p.text('부적', left + 30, y + 24, p.head(14), HANJI, 'center')
-        p.box(left + 60, y + 6, inner - 66, 34, null, 2, SEAL)
+        p.text('부적', left + 30, y + 24, p.head(14), PAPER, 'center')
+        p.box(left + 60, y + 6, inner - 66, 34, null, 1, SEAL)
         p.text(card.charm, left + 60 + (inner - 66) / 2, y + 24, p.head(18), SEAL, 'center')
       } else p.text('부적 없음', left + 14, y + 24, p.body(14))
       y += 46 + 16
@@ -250,7 +260,7 @@ export async function identityImage(card: CardData, photoUrl: string | null): Pr
     }
     const bottom = draw()
     p.box(x + 6, top + 6, w, bottom - top, MEOK, 0)
-    p.box(x, top, w, bottom - top, BUJEOK)
+    p.box(x, top, w, bottom - top, PAPER)
     draw()
     return bottom + 24
   })
@@ -268,7 +278,7 @@ export async function groupImage(g: Game, example: boolean): Promise<Blob> {
     const draw = () => {
       let y = top + 16
       p.text(TITLE, mid, y + 6, p.body(12), MEOK, 'center')
-      if (example) p.tag('예시 문구', left + inner, y + 6)
+      if (example) p.exampleTag(left + inner, y + 6)
       p.text('오늘의 조선', mid, y + 44, p.head(46), MEOK, 'center')
       y += 78
       p.rule(left, y, inner, 1.5)
@@ -345,7 +355,7 @@ export async function groupImage(g: Game, example: boolean): Promise<Blob> {
     }
     const bottom = draw()
     p.box(x + 6, top + 6, w, bottom - top, MEOK, 0)
-    p.box(x, top, w, bottom - top, HANJI, 2)
+    p.box(x, top, w, bottom - top, PAPER, 2)
     p.box(x + 4, top + 4, w - 8, bottom - top - 8, null, 1.5)
     draw()
     return bottom + 24

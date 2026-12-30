@@ -78,8 +78,8 @@ const setHash = (code: string) => {
 function warmFonts() {
   const all = JSON.stringify([examples, screens, '정승양반중인상민노비귀양사면등극역모성공실패인정하오새도전장이나왔소태평성대로다판결오늘의조선쫓겨남고르기전'])
   const css = getComputedStyle(document.documentElement)
-  for (const name of ['--font-bhs', '--font-noto']) {
-    for (const weight of name === '--font-noto' ? [400, 500, 700] : [400]) {
+  for (const name of ['--font-bhs', '--font-body']) {
+    for (const weight of name === '--font-body' ? [400, 500, 700] : [400]) {
       document.fonts.load(`${weight} 16px ${css.getPropertyValue(name)}`, all).catch(() => {})
     }
   }
@@ -467,7 +467,7 @@ export function GameShell() {
 
         <div aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-28 z-20 flex justify-center px-6">
           {toast && (
-            <p key={toast.id} className="border-2 border-meok bg-meok px-4 py-2 text-sm font-bold text-bujeok">
+            <p key={toast.id} className="rounded-sm bg-meok px-4 py-2 text-sm font-bold text-paper">
               {toast.text}
             </p>
           )}

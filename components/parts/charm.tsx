@@ -9,9 +9,9 @@ export function Charm({ name }: { name: string | null }) {
   }
 
   return (
-    <div className="flex items-center gap-3 border-2 border-meok bg-hanji p-1">
-      <span className="bg-seal px-2 py-1 font-heading text-sm text-hanji">부적</span>
-      <span className="flex-1 border-2 border-seal px-2 py-1 text-center font-heading text-lg text-seal">
+    <div className="flex items-center gap-3 border-2 border-seal bg-bujeok p-1">
+      <span className="bg-seal px-2 py-1 font-heading text-sm text-paper">부적</span>
+      <span className="flex-1 border border-seal px-2 py-1 text-center font-heading text-lg text-seal">
         {name}
       </span>
     </div>

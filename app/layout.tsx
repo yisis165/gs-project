@@ -1,17 +1,12 @@
 import type { Metadata, Viewport } from 'next'
-import { Black_Han_Sans, Nanum_Gothic_Coding, Noto_Sans_KR } from 'next/font/google'
+import { Black_Han_Sans, Nanum_Gothic_Coding } from 'next/font/google'
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
 import './globals.css'
 
 const blackHanSans = Black_Han_Sans({
   weight: '400',
   subsets: ['latin'],
   variable: '--font-bhs',
-  preload: false,
-})
-const notoSansKr = Noto_Sans_KR({
-  weight: ['400', '500', '700', '900'],
-  subsets: ['latin'],
-  variable: '--font-noto',
   preload: false,
 })
 const nanumGothicCoding = Nanum_Gothic_Coding({
@@ -51,7 +46,7 @@ export default function RootLayout({
   return (
     <html
       lang="ko"
-      className={`bg-meok ${blackHanSans.variable} ${notoSansKr.variable} ${nanumGothicCoding.variable}`}
+      className={`bg-meok ${blackHanSans.variable} ${nanumGothicCoding.variable}`}
     >
       <body className="font-sans antialiased">
         {children}

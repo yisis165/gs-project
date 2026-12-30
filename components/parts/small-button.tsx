@@ -6,7 +6,7 @@ export function SmallButton({ className, type = 'button', ...props }: ButtonHTML
     <button
       type={type}
       className={cn(
-        'inline-flex min-h-11 items-center justify-center border-2 border-meok bg-hanji px-4 py-2 text-sm font-bold transition-colors hover:bg-meok hover:text-hanji aria-pressed:bg-meok aria-pressed:text-hanji',
+        'inline-flex min-h-11 items-center justify-center rounded-sm border border-meok/40 bg-paper px-4 py-2 text-sm font-bold transition-colors hover:bg-point-soft active:bg-point-soft aria-pressed:border-point aria-pressed:bg-point aria-pressed:text-paper',
         className,
       )}
       {...props}

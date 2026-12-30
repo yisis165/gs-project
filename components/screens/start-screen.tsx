@@ -12,7 +12,7 @@ export function StartScreen({ onOpen, onExample }: { onOpen: () => void; onExamp
       <h1 className="mt-6 font-heading text-[56px] leading-[1.05]">
         내가 왕이될
         <br />
-        <span className="text-seal">사이다</span>
+        <span className="text-point">사이다</span>
       </h1>
       <p className="mt-4 text-lg font-bold leading-relaxed">
         {START.tagline[0]}

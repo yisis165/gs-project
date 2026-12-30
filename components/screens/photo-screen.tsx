@@ -77,7 +77,7 @@ export function PhotoScreen({ photoUrl, example, notice, onPhoto, onNext }: Phot
       <h1 className="sr-only">사진 올리기</h1>
 
       {notice && (
-        <p role="alert" className="mb-3 border-2 border-meok bg-bujeok px-3 py-2 text-sm font-bold leading-relaxed">
+        <p role="alert" className="mb-3 rounded-sm bg-point-soft px-3 py-2 text-sm font-bold leading-relaxed">
           {notice === 'face' ? (
             <>
               <span className="font-heading text-lg">{PHOTO.badFace}</span>
@@ -90,13 +90,13 @@ export function PhotoScreen({ photoUrl, example, notice, onPhoto, onNext }: Phot
         </p>
       )}
 
-      <div className="relative mx-auto aspect-[3/4] h-[38dvh] max-h-80 min-h-56 border-2 border-meok bg-meok/5">
+      <div className="relative mx-auto aspect-[3/4] h-[38dvh] max-h-80 min-h-56 overflow-hidden rounded-sm border border-meok/40 bg-paper">
         {photoUrl && (
           // eslint-disable-next-line @next/next/no-img-element -- local blob preview only
           <img src={photoUrl} alt="올린 사진 미리보기" className="absolute inset-0 size-full object-cover" />
         )}
         {CORNERS.map((pos) => (
-          <span key={pos} aria-hidden="true" className={`absolute size-8 border-seal ${pos}`} />
+          <span key={pos} aria-hidden="true" className={`absolute size-8 border-point ${pos}`} />
         ))}
       </div>
       <p className="mt-2 text-center text-sm font-bold">{PHOTO.notice}</p>
@@ -109,11 +109,11 @@ export function PhotoScreen({ photoUrl, example, notice, onPhoto, onNext }: Phot
       <input ref={galleryRef} type="file" accept="image/*" onChange={handleChange} className="sr-only" tabIndex={-1} aria-hidden="true" />
 
       {example ? (
-        <p className="mt-6 border-2 border-meok bg-hanji p-3 text-center text-sm font-bold leading-relaxed">{PHOTO.exampleNote}</p>
+        <p className="mt-6 rounded-sm border border-meok/40 bg-paper p-3 text-center text-sm font-bold leading-relaxed">{PHOTO.exampleNote}</p>
       ) : (
         <>
           <TextLink onClick={() => setByFace(true)}>사진 없이 하겠소</TextLink>
-          <div className="border-2 border-meok bg-hanji px-3 pt-2">
+          <div className="rounded-sm border border-meok/40 bg-paper px-3 pt-2">
             <p id={consentId} className="text-[13px] leading-normal">
               {PHOTO.consent}
             </p>
@@ -123,7 +123,7 @@ export function PhotoScreen({ photoUrl, example, notice, onPhoto, onNext }: Phot
                 checked={agreed}
                 onChange={(e) => setAgreed(e.target.checked)}
                 aria-describedby={consentId}
-                className="size-6 accent-seal"
+                className="size-6 accent-point"
               />
               {PHOTO.consentLabel}
             </label>

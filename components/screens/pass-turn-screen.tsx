@@ -31,17 +31,17 @@ export function PassTurnScreen({ game, ousted, example, onSend, onCopy, onNextHe
       </p>
 
       <StatusTable game={game} className="mt-2" />
-      <p className="mt-3 border-l-4 border-seal pl-3 text-base font-bold">다음 차례: {nextTurn(game)}</p>
+      <p className="mt-3 border-l-4 border-point pl-3 text-base font-bold">다음 차례: {nextTurn(game)}</p>
 
       <h2 className="mt-5 text-sm font-bold">단톡방에 이렇게 올라가오</h2>
-      <div className="mt-2 border-2 border-dashed border-meok bg-meok/5 p-3">
-        <div className="relative ml-3 max-w-[88%] border-2 border-meok bg-hanji p-3">
+      <div className="mt-2 rounded-sm bg-hanji-deep p-3">
+        <div className="relative ml-3 max-w-[88%] rounded-md border border-meok/40 bg-paper p-3">
           <span
             aria-hidden="true"
-            className="absolute -left-[7px] top-3 size-3 rotate-45 border-b-2 border-l-2 border-meok bg-hanji"
+            className="absolute -left-[7px] top-3 size-3 rotate-45 border-b border-l border-meok/40 bg-paper"
           />
           <p className="whitespace-pre-line text-pretty text-sm font-bold leading-relaxed">{chatPost(game, ousted)}</p>
-          <div className="mt-2 flex items-center justify-between border-2 border-meok bg-bujeok px-2 py-1.5">
+          <div className="mt-2 flex items-center justify-between rounded-xs bg-point-soft px-2 py-1.5">
             <span className="font-heading text-sm">{TITLE}</span>
             <span className="font-heading text-sm text-seal">도전장 #{game.no}</span>
           </div>

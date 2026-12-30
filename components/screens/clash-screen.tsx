@@ -30,7 +30,7 @@ function MiniCard({ card, side }: { card: Fighter; side: 'left' | 'right' }) {
   return (
     <div
       className={cn(
-        'flex w-[46%] flex-col items-center gap-2 border-2 border-meok bg-bujeok px-2 py-4 shadow-[4px_4px_0_0_var(--color-meok)]',
+        'hanji flex w-[46%] flex-col items-center gap-2 border-2 border-meok bg-paper px-2 py-4 shadow-[4px_4px_0_0_var(--color-meok)]',
         side === 'left' ? 'anim-clash-left' : 'anim-clash-right',
       )}
     >
@@ -74,7 +74,7 @@ export function ClashScreen({ challenger, king, wait, ready, resumeUrl, onRetry,
       </div>
 
       {wait.phase === 'calling' ? (
-        <p aria-live="polite" className="border-2 border-meok bg-hanji px-3 py-2 text-center text-sm font-bold">
+        <p aria-live="polite" className="rounded-sm border border-meok/40 bg-paper px-3 py-2 text-center text-sm font-bold">
           {over ? CLASH.late : CLASH.note}
         </p>
       ) : (

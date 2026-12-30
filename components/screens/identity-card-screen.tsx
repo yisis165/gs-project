@@ -32,11 +32,11 @@ export function IdentityCardScreen(props: IdentityCardScreenProps) {
         <div className="flipper anim-flip">
           <article
             aria-label={`${card.name}의 신분 카드: ${card.role}`}
-            className="face border-2 border-meok bg-bujeok p-4 shadow-[6px_6px_0_0_var(--color-meok)]"
+            className="hanji face border-2 border-meok bg-paper p-4 shadow-[6px_6px_0_0_var(--color-meok)]"
           >
             <header className="flex items-center gap-1.5 border-b-2 border-meok pb-2">
               <span className="mr-auto font-heading text-base">{TITLE}</span>
-              {card.example && <ExampleTag className="bg-transparent" />}
+              {card.example && <ExampleTag />}
               <span className="border-2 border-seal px-1.5 font-heading text-xs text-seal">관상</span>
             </header>
 

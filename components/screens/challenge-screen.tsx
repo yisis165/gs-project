@@ -40,11 +40,9 @@ export function ChallengeScreen({ game, onJoin, onPick, onFinishEarly }: Challen
   return (
     <section className="flex min-h-full flex-col px-5 pb-6 pt-12">
       <KakaoBanner />
-      <div className="border-y-4 border-double border-meok py-2 text-center">
-        <p className="bg-seal py-1 font-heading text-2xl tracking-widest text-hanji">{CHALLENGE.banner}</p>
-      </div>
+      <p className="rounded-sm bg-seal py-2 text-center font-heading text-2xl tracking-widest text-paper">{CHALLENGE.banner}</p>
 
-      <div className="mt-4 flex flex-col items-center gap-3 border-b-2 border-meok pb-4">
+      <div className="mt-4 flex flex-col items-center gap-3 border-b border-meok/40 pb-4">
         <AsciiArt name="king" className="text-base" />
         <h1 className="text-center font-heading text-3xl leading-tight text-balance">{headline(game)}</h1>
       </div>
@@ -90,7 +88,7 @@ export function ChallengeScreen({ game, onJoin, onPick, onFinishEarly }: Challen
         )}
 
         {mode === 'confirm' && (
-          <div role="alertdialog" aria-label="이대로 마무리" className="border-2 border-meok bg-hanji p-4">
+          <div role="alertdialog" aria-label="이대로 마무리" className="rounded-sm border border-meok/40 bg-paper p-4">
             <p className="font-bold leading-relaxed">{CHALLENGE.confirm}</p>
             <div className="mt-3 grid grid-cols-2 gap-3">
               <SmallButton onClick={onFinishEarly}>마무리한다</SmallButton>

@@ -39,7 +39,7 @@ export function GroupCardScreen({ game, example, linkable, busy, onSave, onShare
     <section className="flex min-h-full flex-col px-5 pb-6 pt-12">
       <article
         aria-label="오늘의 조선"
-        className="hanji border-4 border-double border-meok bg-hanji p-4 shadow-[6px_6px_0_0_var(--color-meok)]"
+        className="hanji border-4 border-double border-meok bg-paper p-4 shadow-[6px_6px_0_0_var(--color-meok)]"
       >
         <header className="border-b-4 border-double border-meok pb-2 text-center">
           <p className="flex items-center justify-center gap-2 text-xs font-bold">

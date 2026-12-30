@@ -12,25 +12,27 @@ export function StatusTable({ game, className }: { game: Game; className?: strin
     return { role: p.role !== '왕' && p.status === 'exiled' ? '귀양' : p.role, name: p.name, news: newsOf(game, i) }
   })
   return (
-    <table className={cn('w-full border-collapse border-2 border-meok bg-hanji text-left text-sm', className)}>
+    <div className={cn('overflow-hidden rounded-sm border border-meok/40 bg-paper', className)}>
+    <table className="w-full border-collapse text-left text-sm">
       <thead>
-        <tr className="bg-meok text-hanji">
+        <tr className="bg-hanji-deep">
           <th scope="col" className="w-16 px-2 py-1.5 font-bold">신분</th>
-          <th scope="col" className="w-20 border-l-2 border-hanji/30 px-2 py-1.5 font-bold">이름</th>
-          <th scope="col" className="border-l-2 border-hanji/30 px-2 py-1.5 font-bold">소식</th>
+          <th scope="col" className="w-20 px-2 py-1.5 font-bold">이름</th>
+          <th scope="col" className="px-2 py-1.5 font-bold">소식</th>
         </tr>
       </thead>
       <tbody>
         {rows.map((row, i) => (
-          <tr key={i} className="border-t-2 border-meok">
+          <tr key={i} className="border-t border-meok/20">
             <td className={cn('px-2 py-2 font-heading text-lg leading-none', row?.role === '왕' && 'text-seal')}>
               {row?.role ?? '???'}
             </td>
-            <td className="border-l-2 border-meok px-2 py-2 font-bold">{row?.name ?? '???'}</td>
-            <td className="border-l-2 border-meok px-2 py-2">{row?.news ?? '???'}</td>
+            <td className="px-2 py-2 font-bold">{row?.name ?? '???'}</td>
+            <td className="px-2 py-2">{row?.news ?? '???'}</td>
           </tr>
         ))}
       </tbody>
     </table>
+    </div>
   )
 }

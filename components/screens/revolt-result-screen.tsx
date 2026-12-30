@@ -21,7 +21,7 @@ export function RevoltResultScreen({ success, verdict, example, changes, onNext 
       <Stamp text={success ? '등극' : '귀양'} size="lg" delayMs={350} className="mt-5" />
 
       {!success && (
-        <div className="mt-6 w-full overflow-hidden border-y-2 border-meok py-3">
+        <div className="mt-6 w-full overflow-hidden border-y border-meok/40 py-3">
           <AsciiArt name="exile" className="anim-drift text-sm" />
         </div>
       )}
@@ -29,12 +29,12 @@ export function RevoltResultScreen({ success, verdict, example, changes, onNext 
       <p className="mt-6 text-pretty text-lg font-bold leading-relaxed">{verdict}</p>
       {example && <ExampleTag className="mt-2" />}
 
-      <ul className="mt-5 flex w-full flex-col border-2 border-meok bg-hanji">
+      <ul className="mt-5 flex w-full flex-col overflow-hidden rounded-sm border border-meok/40 bg-paper">
         {changes.map((c, i) => (
-          <li key={c.name} className={`flex items-center justify-between px-4 py-2 ${i > 0 ? 'border-t-2 border-meok' : ''}`}>
+          <li key={c.name} className={`flex items-center justify-between px-4 py-2 ${i > 0 ? 'border-t border-meok/20' : ''}`}>
             <span className="font-heading text-xl">{c.name}</span>
             <span className="font-heading text-xl">
-              <span className="text-meok/50">{c.from}</span> <span className="text-seal">--&gt;</span> {c.to}
+              <span className="text-meok/70">{c.from}</span> <span className="text-seal">--&gt;</span> {c.to}
             </span>
           </li>
         ))}

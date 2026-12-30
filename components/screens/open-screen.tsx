@@ -27,7 +27,7 @@ export function OpenScreen({ onNext }: { onNext: (name: string, size: number) =>
 
       <fieldset className="mt-3">
         <legend className="mb-2 text-sm font-bold">인원</legend>
-        <div className="grid grid-cols-5 border-2 border-meok">
+        <div className="grid grid-cols-5 overflow-hidden rounded-sm border border-meok/40">
           {OPEN.counts.map((n, i) => (
             <button
               key={n}
@@ -35,16 +35,16 @@ export function OpenScreen({ onNext }: { onNext: (name: string, size: number) =>
               aria-pressed={count === n}
               onClick={() => setCount(n)}
               className={cn(
-                'min-h-14 font-heading text-2xl',
-                i > 0 && 'border-l-2 border-meok',
-                count === n ? 'bg-meok text-bujeok' : 'bg-hanji',
+                'min-h-14 font-heading text-2xl transition-colors -outline-offset-4!',
+                i > 0 && 'border-l border-meok/20',
+                count === n ? 'bg-point text-paper focus-visible:outline-paper' : 'bg-paper hover:bg-point-soft',
               )}
             >
               {n}
             </button>
           ))}
         </div>
-        <p aria-live="polite" className="mt-3 border-l-4 border-seal pl-3 text-base font-bold">
+        <p aria-live="polite" className="mt-3 border-l-4 border-point pl-3 text-base font-bold">
           {OPEN.lines[count]}
         </p>
       </fieldset>

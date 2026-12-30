@@ -30,14 +30,14 @@ export function KingEndingScreen({ game, busy, onFinish }: KingEndingScreenProps
       ) : (
         <>
           <h1 className="font-heading text-3xl leading-tight text-balance">전하, 섬에서 서찰이 왔사옵니다</h1>
-          <div className="mt-4 flex justify-center border-y-2 border-meok py-3">
+          <div className="mt-4 flex justify-center border-y border-meok/40 py-3">
             <AsciiArt name="exile" className="text-base" />
           </div>
           {exiled.map((i, n) => {
             const p = game.people[i]
             return (
               <div key={p.name} role="group" aria-label={`${p.name}의 서찰`} className="mt-5">
-                <div className="relative border-2 border-meok bg-hanji p-4">
+                <div className="hanji relative border-2 border-meok bg-paper p-4">
                   <p className="text-sm font-bold">
                     {p.name} (원래 {p.role}):
                   </p>

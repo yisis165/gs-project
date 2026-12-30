@@ -2,7 +2,12 @@
 
 @theme inline {
   --color-hanji: #f4ead2;
+  --color-hanji-deep: #e8dcbf;
+  --color-paper: #fffaed;
   --color-meok: #1a1510;
+  --color-point: #5b3bd1;
+  --color-point-deep: #4527ad;
+  --color-point-soft: #e4daf0;
   --color-seal: #b81710;
   --color-bujeok: #ffd21f;
   --color-cider: #9deaf0;
@@ -10,13 +15,13 @@
 
   --color-background: var(--color-hanji);
   --color-foreground: var(--color-meok);
-  --color-primary: var(--color-bujeok);
-  --color-primary-foreground: var(--color-meok);
+  --color-primary: var(--color-point);
+  --color-primary-foreground: var(--color-paper);
   --color-destructive: var(--color-seal);
   --color-border: var(--color-meok);
-  --color-ring: var(--color-seal);
+  --color-ring: var(--color-point);
 
-  --font-sans: var(--font-noto), 'Noto Sans KR', sans-serif;
+  --font-sans: var(--font-body), sans-serif;
   --font-heading: var(--font-bhs), 'Black Han Sans', sans-serif;
   --font-mono: var(--font-ngc), 'Nanum Gothic Coding', monospace;
 
@@ -25,6 +30,7 @@
 
 :root {
   color-scheme: light;
+  --font-body: 'Pretendard Variable';
 }
 
 body {
@@ -33,7 +39,7 @@ body {
 }
 
 *:focus-visible {
-  outline: 3px solid var(--color-seal);
+  outline: 3px solid var(--color-point);
   outline-offset: 2px;
 }
 
